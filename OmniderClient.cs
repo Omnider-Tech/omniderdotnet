@@ -22,6 +22,7 @@ public sealed class OmniderClient
     public Appointments Appointments { get; }
     public Calls Calls { get; }
     public Messages Messages { get; }
+    public Emails Emails { get; }
 
     public OmniderClient(string apiKey = "", string? baseUri = null, HttpClient? httpClient = null, TimeSpan? timeout = null)
     {
@@ -40,5 +41,6 @@ public sealed class OmniderClient
         Appointments = new Appointments(http);
         Calls = new Calls(http);
         Messages = new Messages(http);
+        Emails = new Emails(http);
     }
 }
