@@ -40,6 +40,9 @@ public sealed class OmniderHttpClient
     public async Task<Dictionary<string, object?>> PutAsync(string path, object? body = null, CancellationToken ct = default)
         => await RequestAsync(HttpMethod.Put, path, null, body, isPublic: false, ct);
 
+    public async Task<Dictionary<string, object?>> PatchAsync(string path, object? body = null, CancellationToken ct = default)
+        => await RequestAsync(HttpMethod.Patch, path, null, body, isPublic: false, ct);
+
     public async Task<Dictionary<string, object?>> RequestAsync(
         HttpMethod method,
         string path,
