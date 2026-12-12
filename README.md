@@ -50,3 +50,22 @@ dotnet pack
 | `contacts.upsert` | `PUT /contacts/update` |
 
 Auth: `Authorization: Bearer` + `X-API-Token`. Responses are native maps/dicts/objects.
+
+## OAuth (Authorization Code + PKCE)
+
+```text
+OAuth.CreateAuthorizationUrl  → GET /oauth/authorize (URL + PKCE)
+OAuth.ExchangeCodeAsync       → POST /oauth/token (authorization_code)
+OAuth.RefreshAsync            → POST /oauth/token (refresh_token)
+```
+
+```csharp
+var bootstrap = new OmniderClient("");
+var auth = bootstrap.OAuth.CreateAuthorizationUrl(new Dictionary<string, object?> {
+    ["client_id"] = "my-app",
+    ["redirect_uri"] = "https://app.example.com/oauth/callback",
+    ["scope"] = new[] { "contacts:list" },
+});
+```
+
+Empty API key is allowed for OAuth bootstrap. Token endpoints are called without auth headers.

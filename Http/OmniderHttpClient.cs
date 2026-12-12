@@ -26,19 +26,34 @@ public sealed class OmniderHttpClient
     }
 
     public async Task<Dictionary<string, object?>> GetAsync(string path, IDictionary<string, object?>? query = null, CancellationToken ct = default)
-        => await RequestAsync(HttpMethod.Get, path, query, null, ct);
+        => await RequestAsync(HttpMethod.Get, path, query, null, isPublic: false, ct);
 
     public async Task<Dictionary<string, object?>> PostAsync(string path, object? body = null, CancellationToken ct = default)
-        => await RequestAsync(HttpMethod.Post, path, null, body, ct);
+        => await RequestAsync(HttpMethod.Post, path, null, body, isPublic: false, ct);
+
+    public async Task<Dictionary<string, object?>> PostPublicAsync(
+        string path,
+        object? body = null,
+        CancellationToken ct = default)
+        => await RequestAsync(HttpMethod.Post, path, null, body, isPublic: true, ct);
 
     public async Task<Dictionary<string, object?>> PutAsync(string path, object? body = null, CancellationToken ct = default)
-        => await RequestAsync(HttpMethod.Put, path, null, body, ct);
+        => await RequestAsync(HttpMethod.Put, path, null, body, isPublic: false, ct);
 
     public async Task<Dictionary<string, object?>> RequestAsync(
         HttpMethod method,
         string path,
         IDictionary<string, object?>? query,
         object? body,
+        CancellationToken ct = default)
+        => await RequestAsync(method, path, query, body, isPublic: false, ct);
+
+    public async Task<Dictionary<string, object?>> RequestAsync(
+        HttpMethod method,
+        string path,
+        IDictionary<string, object?>? query,
+        object? body,
+        bool isPublic,
         CancellationToken ct = default)
     {
         var uri = path.TrimStart('/');
@@ -50,8 +65,11 @@ public sealed class OmniderHttpClient
 
         using var request = new HttpRequestMessage(method, uri);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        request.Headers.TryAddWithoutValidation("Authorization", "Bearer " + _apiKey);
-        request.Headers.TryAddWithoutValidation("X-API-Token", _apiKey);
+        if (!isPublic && !string.IsNullOrEmpty(_apiKey))
+        {
+            request.Headers.TryAddWithoutValidation("Authorization", "Bearer " + _apiKey);
+            request.Headers.TryAddWithoutValidation("X-API-Token", _apiKey);
+        }
 
         if (body is not null)
         {
