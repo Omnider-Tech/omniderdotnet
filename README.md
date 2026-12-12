@@ -69,3 +69,13 @@ var auth = bootstrap.OAuth.CreateAuthorizationUrl(new Dictionary<string, object?
 ```
 
 Empty API key is allowed for OAuth bootstrap. Token endpoints are called without auth headers.
+
+## Catalog resources (GET)
+
+| Method | HTTP |
+|--------|------|
+| `Labels.ListAsync` | `GET /labels` |
+| `Departments.ListAsync` | `GET /departments` |
+| `Agents.ListAsync` | `GET /agents` |
+| `Templates.ListAsync` / `RetrieveAsync` | `GET /templates`, `GET /templates/:id` |
+| `WhatsappTemplates.ListAsync` / `RetrieveAsync` | `GET /whatsapp-templates`, `GET /whatsapp-templates/:id` |

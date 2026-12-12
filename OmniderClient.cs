@@ -12,6 +12,11 @@ public sealed class OmniderClient
     public string BaseUri { get; }
     public Contacts Contacts { get; }
     public OAuth OAuth { get; }
+    public Labels Labels { get; }
+    public Departments Departments { get; }
+    public Agents Agents { get; }
+    public Templates Templates { get; }
+    public WhatsappTemplates WhatsappTemplates { get; }
 
     public OmniderClient(string apiKey = "", string? baseUri = null, HttpClient? httpClient = null, TimeSpan? timeout = null)
     {
@@ -20,5 +25,10 @@ public sealed class OmniderClient
         var http = new OmniderHttpClient(BaseUri, ApiKey, httpClient, timeout);
         Contacts = new Contacts(http);
         OAuth = new OAuth(http);
+        Labels = new Labels(http);
+        Departments = new Departments(http);
+        Agents = new Agents(http);
+        Templates = new Templates(http);
+        WhatsappTemplates = new WhatsappTemplates(http);
     }
 }
