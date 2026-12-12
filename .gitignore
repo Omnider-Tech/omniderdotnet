@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.user
+.idea/
+.DS_Store
+*.nupkg
+
+# Local secrets — never commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.p12
+credentials.json

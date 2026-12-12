@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PackageId>Omnider</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Omnider</Authors>
+    <Description>Official .NET SDK for the Omnider REST API</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://omnider.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/omnider/omnider-dotnet</RepositoryUrl>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+  </PropertyGroup>
+</Project>
