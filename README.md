@@ -81,3 +81,5 @@ Empty API key is allowed for OAuth bootstrap. Token endpoints are called without
 | `WhatsappTemplates.ListAsync` / `RetrieveAsync` | `GET /whatsapp-templates`, `GET /whatsapp-templates/:id` |
 
 `campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
+
+`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`.

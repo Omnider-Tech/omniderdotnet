@@ -18,6 +18,7 @@ public sealed class OmniderClient
     public Templates Templates { get; }
     public WhatsappTemplates WhatsappTemplates { get; }
     public Campaigns Campaigns { get; }
+    public Channels Channels { get; }
 
     public OmniderClient(string apiKey = "", string? baseUri = null, HttpClient? httpClient = null, TimeSpan? timeout = null)
     {
@@ -32,5 +33,6 @@ public sealed class OmniderClient
         Templates = new Templates(http);
         WhatsappTemplates = new WhatsappTemplates(http);
         Campaigns = new Campaigns(http);
+        Channels = new Channels(http);
     }
 }
