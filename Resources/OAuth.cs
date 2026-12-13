@@ -21,18 +21,18 @@ public sealed class OAuth
     public Dictionary<string, object?> CreateAuthorizationUrl(IDictionary<string, object?>? parameters = null)
     {
         parameters ??= new Dictionary<string, object?>();
-        var clientId = Trim(parameters.GetValueOrDefault("client_id"));
-        var redirectUri = Trim(parameters.GetValueOrDefault("redirect_uri"));
+        var clientId = Trim(Get(parameters, "client_id"));
+        var redirectUri = Trim(Get(parameters, "redirect_uri"));
         if (string.IsNullOrEmpty(clientId))
             throw new OmniderException("client_id is required.");
         if (string.IsNullOrEmpty(redirectUri))
             throw new OmniderException("redirect_uri is required.");
 
-        var state = Trim(parameters.GetValueOrDefault("state"));
+        var state = Trim(Get(parameters, "state"));
         if (string.IsNullOrEmpty(state))
             state = RandomUrlSafe(32);
 
-        var verifier = Trim(parameters.GetValueOrDefault("code_verifier"));
+        var verifier = Trim(Get(parameters, "code_verifier"));
         if (string.IsNullOrEmpty(verifier))
             verifier = RandomUrlSafe(64);
         AssertValidCodeVerifier(verifier);
@@ -64,10 +64,10 @@ public sealed class OAuth
         IDictionary<string, object?> parameters,
         CancellationToken ct = default)
     {
-        var code = Trim(parameters.GetValueOrDefault("code"));
-        var redirectUri = Trim(parameters.GetValueOrDefault("redirect_uri"));
-        var clientId = Trim(parameters.GetValueOrDefault("client_id"));
-        var verifier = parameters.GetValueOrDefault("code_verifier")?.ToString() ?? "";
+        var code = Trim(Get(parameters, "code"));
+        var redirectUri = Trim(Get(parameters, "redirect_uri"));
+        var clientId = Trim(Get(parameters, "client_id"));
+        var verifier = Get(parameters, "code_verifier")?.ToString() ?? "";
         if (string.IsNullOrEmpty(code) || string.IsNullOrEmpty(redirectUri) ||
             string.IsNullOrEmpty(clientId) || string.IsNullOrEmpty(verifier))
         {
@@ -92,8 +92,8 @@ public sealed class OAuth
         IDictionary<string, object?> parameters,
         CancellationToken ct = default)
     {
-        var refreshToken = Trim(parameters.GetValueOrDefault("refresh_token"));
-        var clientId = Trim(parameters.GetValueOrDefault("client_id"));
+        var refreshToken = Trim(Get(parameters, "refresh_token"));
+        var clientId = Trim(Get(parameters, "client_id"));
         if (string.IsNullOrEmpty(refreshToken) || string.IsNullOrEmpty(clientId))
             throw new OmniderException("refresh_token and client_id are required.");
 
@@ -153,4 +153,7 @@ public sealed class OAuth
 
     private static string Trim(object? value) =>
         value?.ToString()?.Trim() ?? "";
+
+    private static object? Get(IDictionary<string, object?> parameters, string key) =>
+        parameters.TryGetValue(key, out var value) ? value : null;
 }
