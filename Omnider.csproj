@@ -10,7 +10,11 @@
     <Description>Official .NET SDK for the Omnider REST API</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://omnider.com</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/omnider/omnider-dotnet</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Omnider-Tech/omniderdotnet</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>
