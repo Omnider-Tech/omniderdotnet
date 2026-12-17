@@ -124,7 +124,7 @@ Empty API key is allowed for OAuth bootstrap. Token endpoints are called without
 
 `campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
 
-`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`.
+`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`. `AiAsync` / `UpdateAiAsync`, `PersonaAsync` / `UpdatePersonaAsync`, `AutoLabelAsync` / `UpdateAutoLabelAsync`, `SessionReminderAsync` / `UpdateSessionReminderAsync` → `GET|PATCH /channels/:id/ai`, `/ai/persona`, `/ai/auto-label`, `/ai/session-reminder`.
 
 `appointments.availability` / `create` / `retrieve` / `cancel` → `GET /appointments/availability`, `POST /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`.
 

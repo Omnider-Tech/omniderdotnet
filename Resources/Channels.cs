@@ -33,4 +33,36 @@ public sealed class Channels
 
     public Task<Dictionary<string, object?>> ConnectionAsync(string id, CancellationToken ct = default)
         => _http.GetAsync("/channels/" + Uri.EscapeDataString(id) + "/connection", ct: ct);
+
+    public Task<Dictionary<string, object?>> AiAsync(string id, CancellationToken ct = default)
+        => _http.GetAsync(AiPath(id), ct: ct);
+
+    public Task<Dictionary<string, object?>> UpdateAiAsync(string id, object body, CancellationToken ct = default)
+        => _http.PatchAsync(AiPath(id), body, ct);
+
+    public Task<Dictionary<string, object?>> PersonaAsync(string id, CancellationToken ct = default)
+        => _http.GetAsync(PersonaPath(id), ct: ct);
+
+    public Task<Dictionary<string, object?>> UpdatePersonaAsync(string id, object body, CancellationToken ct = default)
+        => _http.PatchAsync(PersonaPath(id), body, ct);
+
+    public Task<Dictionary<string, object?>> AutoLabelAsync(string id, CancellationToken ct = default)
+        => _http.GetAsync(AutoLabelPath(id), ct: ct);
+
+    public Task<Dictionary<string, object?>> UpdateAutoLabelAsync(string id, object body, CancellationToken ct = default)
+        => _http.PatchAsync(AutoLabelPath(id), body, ct);
+
+    public Task<Dictionary<string, object?>> SessionReminderAsync(string id, CancellationToken ct = default)
+        => _http.GetAsync(SessionReminderPath(id), ct: ct);
+
+    public Task<Dictionary<string, object?>> UpdateSessionReminderAsync(string id, object body, CancellationToken ct = default)
+        => _http.PatchAsync(SessionReminderPath(id), body, ct);
+
+    private static string AiPath(string id) => "/channels/" + Uri.EscapeDataString(id) + "/ai";
+
+    private static string PersonaPath(string id) => AiPath(id) + "/persona";
+
+    private static string AutoLabelPath(string id) => AiPath(id) + "/auto-label";
+
+    private static string SessionReminderPath(string id) => AiPath(id) + "/session-reminder";
 }

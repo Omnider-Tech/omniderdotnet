@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <PackageId>Omnider</PackageId>
-    <Version>0.1.3</Version>
+    <Version>0.1.4</Version>
     <Authors>Omnider</Authors>
     <Description>Official .NET SDK for the Omnider REST API</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
